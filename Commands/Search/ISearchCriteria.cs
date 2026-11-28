@@ -1,7 +1,7 @@
 ﻿namespace ValheimRcon.Commands.Search
 {
-    public interface ISearchCriteria
+    public interface ISearchCriteria<in T>
     {
-        bool IsMatch(ZDO zdo);
+        bool IsMatch(T item);
     }
 }

@@ -38,6 +38,9 @@
     <Reference Include="0Harmony">
       <HintPath>Libs\0Harmony.dll</HintPath>
     </Reference>
+    <Reference Include="assembly_guiutils">
+      <HintPath>Libs\assembly_guiutils.dll</HintPath>
+    </Reference>
     <Reference Include="assembly_utils">
       <HintPath>Libs\assembly_utils.dll</HintPath>
     </Reference>
@@ -89,7 +92,21 @@
     <Compile Include="Commands\RandomEvents\CurrentEvent.cs" />
     <Compile Include="Commands\RandomEvents\EventsList.cs" />
     <Compile Include="Commands\ExcludeAttribute.cs" />
+    <Compile Include="Commands\FindLocation.cs" />
     <Compile Include="Commands\FindObjects.cs" />
+    <Compile Include="Commands\ListPrefabs.cs" />
+    <Compile Include="Commands\Search\AnyCriteria.cs" />
+    <Compile Include="Commands\Search\ItemTypeCriteria.cs" />
+    <Compile Include="Commands\Search\LocationNearCriteria.cs" />
+    <Compile Include="Commands\Search\LocationPlacedCriteria.cs" />
+    <Compile Include="Commands\Search\NameCriteria.cs" />
+    <Compile Include="Commands\Search\PrefabComponentCriteria.cs" />
+    <Compile Include="Commands\Search\SearchCriteriaExtensions.cs" />
+    <Compile Include="Commands\WorldOptions\ResetWorldModifiers.cs" />
+    <Compile Include="Commands\WorldOptions\SetWorldModifier.cs" />
+    <Compile Include="Commands\WorldOptions\SetWorldPreset.cs" />
+    <Compile Include="Commands\WorldOptions\ShowWorldModifiers.cs" />
+    <Compile Include="Commands\WorldOptions\WorldModifiersUtil.cs" />
     <Compile Include="Commands\Modification\HealthModification.cs" />
     <Compile Include="Commands\Modification\IZdoModification.cs" />
     <Compile Include="Commands\Modification\PositionModification.cs" />

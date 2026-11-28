@@ -1,6 +1,6 @@
-namespace ValheimRcon.Commands.Search
+﻿namespace ValheimRcon.Commands.Search
 {
-    public struct TagCriteria : ISearchCriteria
+    public struct TagCriteria : ISearchCriteria<ZDO>
     {
         private readonly string _tag;
 

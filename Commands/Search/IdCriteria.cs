@@ -1,6 +1,6 @@
-namespace ValheimRcon.Commands.Search
+﻿namespace ValheimRcon.Commands.Search
 {
-    public struct IdCriteria : ISearchCriteria
+    public struct IdCriteria : ISearchCriteria<ZDO>
     {
         private readonly uint _id;
         private readonly long _userId;

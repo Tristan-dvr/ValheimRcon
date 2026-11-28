@@ -3,7 +3,13 @@
 - Added `-help` to every command: `<command> -help` shows detailed usage with all arguments, options and examples
 - Unknown commands now suggest using `list`
 - Fixed `findObjects -tag-old <tag>` being ignored
+- `addGlobalKey` and `removeGlobalKey` now apply changes to all online players right away, and keys with values are supported (`addGlobalKey playerdamage 70`)
+- `globalKeys` now lists all active keys with their values and the world modifier keys saved in the world settings, add `-detailed` to see each value separately
+- Added `worldModifiers`, `setWorldPreset`, `setWorldModifier` and `resetWorldModifiers` commands to view and change world modifiers and presets
+- Added `findLocation` command to find locations by name, optionally near a point or only generated ones
+- Added `prefabs` command to list prefabs by name (prefab or in-game name) and type
 - For mod developers: `IRconCommand` now has a `Usage` property. Custom commands that implement `IRconCommand` directly must add it; commands based on `RconCommand` are not affected
+- For mod developers: `ISearchCriteria` is now generic, use `ISearchCriteria<ZDO>` for object search criteria
 
 ### 1.6.5
 - Fixed `logs -lines <number>` being ignored and always showing the default 10 lines

@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ValheimRcon.Commands.Search
 {
-    public struct NearCriteria : ISearchCriteria
+    public struct NearCriteria : ISearchCriteria<ZDO>
     {
         private readonly Vector3 _center;
         private readonly float _radius;

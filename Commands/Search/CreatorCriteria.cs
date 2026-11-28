@@ -1,6 +1,6 @@
-namespace ValheimRcon.Commands.Search
+﻿namespace ValheimRcon.Commands.Search
 {
-    public struct CreatorCriteria : ISearchCriteria
+    public struct CreatorCriteria : ISearchCriteria<ZDO>
     {
         private readonly long _creatorId;
 

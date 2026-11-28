@@ -1,6 +1,6 @@
 ﻿namespace ValheimRcon.Commands.Search
 {
-    public struct PrefabCriteria : ISearchCriteria
+    public struct PrefabCriteria : ISearchCriteria<ZDO>
     {
         private readonly int _prefabHash;
 

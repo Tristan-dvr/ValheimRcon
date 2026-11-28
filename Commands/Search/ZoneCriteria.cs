@@ -1,6 +1,6 @@
 ﻿namespace ValheimRcon.Commands.Search
 {
-    public struct ZoneCriteria : ISearchCriteria
+    public struct ZoneCriteria : ISearchCriteria<ZDO>
     {
         private Vector2i _zone;
 

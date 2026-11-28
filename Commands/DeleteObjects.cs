@@ -29,7 +29,7 @@ namespace ValheimRcon.Commands
             "Example:\n" +
             "  deleteObjects -near 100 50 200 20 -prefab Rock";
 
-        private readonly List<ISearchCriteria> _criterias = new List<ISearchCriteria>();
+        private readonly List<ISearchCriteria<ZDO>> _criterias = new List<ISearchCriteria<ZDO>>();
 
         protected override string OnHandle(CommandArgs args)
         {
@@ -76,7 +76,7 @@ namespace ValheimRcon.Commands
             }
 
             var objects = ZDOMan.instance.m_objectsByID.Values
-                .Where(zdo => _criterias.All(c => c.IsMatch(zdo)))
+                .Where(zdo => _criterias.IsMatchAll(zdo))
                 .ToArray();
 
             if (objects.Length == 0)

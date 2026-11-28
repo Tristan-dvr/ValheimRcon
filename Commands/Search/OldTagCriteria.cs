@@ -1,6 +1,6 @@
-namespace ValheimRcon.Commands.Search
+﻿namespace ValheimRcon.Commands.Search
 {
-    public struct OldTagCriteria : ISearchCriteria
+    public struct OldTagCriteria : ISearchCriteria<ZDO>
     {
         private static readonly int OldTagZdoHash = "tag".GetStableHashCode();
         private readonly string _tag;

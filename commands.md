@@ -220,6 +220,37 @@ modifyObject 12345:67890 -tag my_new_tag
 modifyObject 12345:67890 -position 100 50 200 -force
 ```
 
+### findLocation
+Finds locations in the world by name  
+**Usage:** `findLocation <name> [options]`
+
+**Options:**
+- `-exact` - match the whole name only (by default any location whose name contains the text is found)
+- `-near <x> <z> <radius>` - only locations within a radius around a point, sorted by distance
+- `-placed` - only locations that are already generated
+
+```
+findLocation Vendor_BlackForest
+findLocation crypt -near 0 0 2000 -placed
+```
+
+### prefabs
+Lists prefabs filtered by name and type  
+**Usage:** `prefabs [options]`
+
+**Options:**
+- `-name <text>` - prefab name or in-game name contains the text
+- `-exact` - with `-name`, match the whole name only
+- `-item`, `-character`, `-piece`, `-pickable`, `-container`, `-destructible`, `-aoe`, `-projectile` - prefab types, can be combined (a prefab matching any of them is shown)
+- `-type <itemType>` - item type, e.g. Helmet or OneHandedWeapon
+
+```
+prefabs -name sword -item
+prefabs -name "iron sword"
+prefabs -item -type Helmet
+prefabs -character -name troll
+```
+
 ---
 
 ## Chat and Message Commands
@@ -384,22 +415,88 @@ Executes a console command on the server
 ## Global Key Commands
 
 ### addGlobalKey
-Adds a global key to the server  
-**Usage:** `addGlobalKey <key>`  
+Adds a global key, optionally with a value  
+**Usage:** `addGlobalKey <key> [value]`
+
+**Notes:**
+- The key is applied on the server and sent to all online players right away.
+- Setting a key that already exists replaces its value.
+- World modifier keys (`playerdamage`, `nomap` etc.) are also saved to the world settings and kept after restart.
+
 ```
 addGlobalKey defeated_bonemass
+addGlobalKey playerdamage 70
+addGlobalKey nomap
 ```
 
 ### removeGlobalKey
-Removes a global key from the server  
-**Usage:** `removeGlobalKey <key>`  
+Removes a global key by name, the value is not needed  
+**Usage:** `removeGlobalKey <key>`
+
+**Notes:**
+- The change is sent to all online players right away.
+- World modifier keys are also removed from the world settings.
+
 ```
 removeGlobalKey defeated_bonemass
+removeGlobalKey playerdamage
 ```
 
 ### globalKeys
-Shows all global keys and their values  
-**Usage:** `globalKeys`
+Shows all active global keys with their values and the world modifier keys saved in the world settings  
+**Usage:** `globalKeys [options]`
+
+**Options:**
+- `-detailed` - also show each key value separately and the known key types
+
+---
+
+## World Modifier Commands
+
+### worldModifiers
+Shows the current world preset, the value of each modifier with its possible values, toggles and available presets  
+**Usage:** `worldModifiers`
+
+### setWorldPreset
+Applies a world modifier preset  
+**Usage:** `setWorldPreset <preset>`
+
+Available presets: Easy, Hard, Hardcore, Casual, Hammer, Immersive
+
+**Notes:**
+- All world modifiers and toggles are reset before the preset is applied.
+
+```
+setWorldPreset hard
+```
+
+### setWorldModifier
+Changes one world modifier  
+**Usage:** `setWorldModifier <modifier> <value>`
+
+**Modifiers and values:**
+- `Combat` - VeryEasy, Easy, Default, Hard, VeryHard
+- `DeathPenalty` - Casual, VeryEasy, Easy, Default, Hard, Hardcore
+- `Resources` - MuchLess, Less, Default, More, MuchMore, Most
+- `Raids` - None, MuchLess, Less, Default, More, MuchMore
+- `Portals` - Casual, Default, Hard, VeryHard
+
+**Notes:**
+- Other modifiers keep their values.
+- Toggles such as `nomap` or `passivemobs` are turned on and off with `addGlobalKey` and `removeGlobalKey`.
+
+```
+setWorldModifier combat hard
+setWorldModifier raids none
+```
+
+### resetWorldModifiers
+Resets all world modifiers to default  
+**Usage:** `resetWorldModifiers`
+
+**Notes:**
+- Removes all world modifier keys, toggles and the preset key.
+- Progression keys like `defeated_eikthyr` are not affected.
 
 ---
 
