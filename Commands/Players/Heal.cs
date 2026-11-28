@@ -4,7 +4,11 @@
     {
         public override string Command => "heal";
 
-        public override string Description => "Heals the player's to a specified value. Usage: heal <steamid> <value>";
+        public override string Description => "Heals an online player.";
+
+        public override string Usage => "heal <player> <amount>\n" +
+            "  <player> - player name or Steam ID\n" +
+            "  <amount> - health points to restore";
 
         protected override string OnHandle(ZNetPeer peer, ZDO zdo, CommandArgs args)
         {

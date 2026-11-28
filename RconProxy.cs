@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading.Tasks;
@@ -84,7 +85,12 @@ namespace ValheimRcon
 
         public void RegisterCommand(string command, string description, Func<CommandArgs, CommandResult> commandFunc)
         {
-            RegisterCommand(new ActionCommand(command, description, commandFunc));
+            RegisterCommand(command, description, string.Empty, commandFunc);
+        }
+
+        public void RegisterCommand(string command, string description, string usage, Func<CommandArgs, CommandResult> commandFunc)
+        {
+            RegisterCommand(new ActionCommand(command, description, usage, commandFunc));
         }
 
         private async Task<string> HandleCommandAsync(IRconPeer peer, string command, IReadOnlyList<string> args)
@@ -105,8 +111,14 @@ namespace ValheimRcon
                 {
                     resultSource.TrySetResult(new CommandResult
                     {
-                        Text = $"Unknown command {commandName}",
+                        Text = $"Unknown command {commandName}. Use `list` to see available commands.",
                     });
+                    return;
+                }
+
+                if (RconCommandsUtil.IsHelpRequest(args))
+                {
+                    resultSource.TrySetResult(CommandResult.WithText(RconCommandsUtil.GetHelp(command)));
                     return;
                 }
 
@@ -141,13 +153,14 @@ namespace ValheimRcon
         {
             public override string Command => "list";
 
-            public override string Description => "Prints list of available commands.";
+            public override string Description => "Prints all available commands.";
 
             protected override string OnHandle(CommandArgs args)
             {
                 var stringBuilder = new StringBuilder();
+                stringBuilder.AppendLine($"Use `<command> {RconCommandsUtil.HelpArgument}` to see usage details.");
                 stringBuilder.AppendLine("Available commands:");
-                foreach (var command in Instance._commands.Values)
+                foreach (var command in Instance._commands.Values.OrderBy(c => c.Command, StringComparer.OrdinalIgnoreCase))
                 {
                     stringBuilder.AppendLine($"{command.Command} - {command.Description}");
                 }

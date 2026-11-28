@@ -4,8 +4,9 @@
     {
         public override string Command => "ping";
 
-        public override string Description => "Sends a ping message to all players at the specified coordinates. " +
-            "Usage: ping <x> <y> <z>";
+        public override string Description => "Pings a map position for all players.";
+
+        public override string Usage => "ping <x> <y> <z>";
 
         protected override string OnHandle(CommandArgs args)
         {

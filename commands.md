@@ -2,6 +2,8 @@
 
 This document contains a complete description of all available RCON commands for the ValheimRcon mod.
 
+Run `list` to see all commands with a short description, and `<command> -help` to see detailed usage of a specific command.
+
 ---
 
 ## Player Management Commands

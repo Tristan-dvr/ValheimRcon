@@ -12,14 +12,21 @@ namespace ValheimRcon.Commands.Players
     {
         public override string Command => "give";
 
-        public override string Description => "Spawns an item on the player. " +
-            "Usage (with optional arguments): give <steamid> <item_name> " +
-            "-count <count> " +
-            "-quality <quality> " +
-            "-variant <variant> " +
-            "-durability <durability> " +
-            "-data <key> <value> " +
-            "-nocrafter";
+        public override string Description => "Drops an item at an online player's position.";
+
+        public override string Usage => "give <player> <item> [options]\n" +
+            "  <player> - player name or Steam ID\n" +
+            "  <item> - item prefab name, e.g. SwordIron\n" +
+            "Options:\n" +
+            "  -count <count> - number of items (default: 1)\n" +
+            "  -quality <quality> - item quality (default: 1)\n" +
+            "  -variant <variant> - item variant (default: 0)\n" +
+            "  -durability <durability> - item durability (default: max for the quality)\n" +
+            "  -data <key> <value> - custom item data, can be repeated\n" +
+            "  -nocrafter - no crafter name on the item (default: server name)\n" +
+            "Examples:\n" +
+            "  give PlayerName SwordIron -count 2 -quality 3\n" +
+            "  give 76561198000000000 ShieldWood -variant 1 -nocrafter";
 
         protected override string OnHandle(ZNetPeer peer, ZDO zdo, CommandArgs args)
         {

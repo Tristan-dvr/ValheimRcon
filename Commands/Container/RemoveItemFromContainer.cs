@@ -6,12 +6,19 @@ namespace ValheimRcon.Commands.Container
     {
         public override string Command => "removeItemFromContainer";
 
-        public override string Description => "Removes an item from a container's inventory. " +
-            "Usage: removeItemFromContainer <id:userid> " +
-            "-index <index> " +
-            "-item <name> " +
-            "-count <count> " +
-            "-force";
+        public override string Description => "Removes an item from a container.";
+
+        public override string Usage => "removeItemFromContainer <id:userid> (-index <index> | -item <name>) [options]\n" +
+            "  <id:userid> - container object ID (see findObjects)\n" +
+            "  -index <index> - item index from showContainer (recommended)\n" +
+            "  -item <name> - item prefab name\n" +
+            "Options:\n" +
+            "  -count <count> - number of items to remove (default: 1)\n" +
+            "  -force - modify a container owned by an online player\n" +
+            "Use either -index or -item, not both. Containers that are open (in use) are never modified.\n" +
+            "Examples:\n" +
+            "  removeItemFromContainer 12345:67890 -index 2 -count 5\n" +
+            "  removeItemFromContainer 12345:67890 -item Wood -count 10";
 
         protected override string HandleInventory(CommandArgs args, ZDO zdo, Inventory inventory, string prefabName)
         {

@@ -8,6 +8,8 @@ namespace ValheimRcon.Commands
 
         public abstract string Description { get; }
 
+        public virtual string Usage => string.Empty;
+
         public Task<CommandResult> HandleCommandAsync(CommandArgs args)
         {
             return Task.FromResult(new CommandResult

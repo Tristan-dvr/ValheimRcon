@@ -1,3 +1,10 @@
+### 2.0.0
+- `list` now shows only a short description of each command, sorted by name, so the whole list fits in the RCON client
+- Added `-help` to every command: `<command> -help` shows detailed usage with all arguments, options and examples
+- Unknown commands now suggest using `list`
+- Fixed `findObjects -tag-old <tag>` being ignored
+- For mod developers: `IRconCommand` now has a `Usage` property. Custom commands that implement `IRconCommand` directly must add it; commands based on `RconCommand` are not affected
+
 ### 1.6.5
 - Fixed `logs -lines <number>` being ignored and always showing the default 10 lines
 

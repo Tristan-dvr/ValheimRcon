@@ -4,7 +4,7 @@
     {
         public override string Command => "save";
 
-        public override string Description => "Save the current world state.";
+        public override string Description => "Saves the world.";
 
         protected override string OnHandle(CommandArgs args)
         {

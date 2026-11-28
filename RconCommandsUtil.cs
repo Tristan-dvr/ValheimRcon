@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -8,6 +9,28 @@ namespace ValheimRcon
 {
     public static class RconCommandsUtil
     {
+        public const string HelpArgument = "-help";
+
+        public static bool IsHelpRequest(IReadOnlyList<string> args)
+        {
+            return args.Any(a => string.Equals(a, HelpArgument, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public static string GetHelp(IRconCommand command)
+        {
+            var builder = new StringBuilder();
+            builder.Append(command.Command).Append(" - ").Append(command.Description);
+
+            var usage = command.Usage;
+            if (!string.IsNullOrWhiteSpace(usage))
+            {
+                builder.AppendLine();
+                builder.Append("Usage: ").Append(usage.Trim());
+            }
+
+            return builder.ToString();
+        }
+
         public static string TruncateMessage(string message, int maxLength)
         {
             if (message.Length <= maxLength)

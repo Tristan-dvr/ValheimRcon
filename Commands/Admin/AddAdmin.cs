@@ -4,7 +4,9 @@
     {
         public override string Command => "addAdmin";
 
-        public override string Description => "Adds a player to the admin list. Usage: addAdmin <steamId>";
+        public override string Description => "Adds a player to the admin list.";
+
+        public override string Usage => "addAdmin <steamId>";
 
         protected override string OnHandle(CommandArgs args)
         {

@@ -4,8 +4,9 @@
     {
         public override string Command => "showMessage";
 
-        public override string Description => "Displays a message in the center of the screen for all players. " +
-            "Usage: showMessage <message>";
+        public override string Description => "Shows a message in the center of the screen for all players.";
+
+        public override string Usage => "showMessage <message>";
 
         protected override string OnHandle(CommandArgs args)
         {

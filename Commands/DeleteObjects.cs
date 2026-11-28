@@ -10,15 +10,24 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "deleteObjects";
 
-        public override string Description => "Delete objects matching all search criteria. " +
-            "Usage (with optional arguments): deleteObjects " +
-            "-near <x> <y> <z> <radius> " +
-            "-zone <x> <y> " +
-            "-prefab <prefab> " +
-            "-creator <creator id> " +
-            "-id <id:userid> " +
-            "-tag <tag> " +
-            "-force (bypass security checks)";
+        public override string Description => "Deletes objects in the world by search criteria.";
+
+        public override string Usage => "deleteObjects <criteria> [-force]\n" +
+            "Criteria (at least one, objects must match all of them):\n" +
+            "  -near <x> <y> <z> <radius> - within a radius around a position\n" +
+            "  -zone <x> <y> - in a zone\n" +
+            "  -prefab <prefab> - by prefab name\n" +
+            "  -creator <creatorId> - built by a player (player ID, not Steam ID)\n" +
+            "  -id <id:userid> - by object ID\n" +
+            "  -tag <tag> - by tag\n" +
+            "Options:\n" +
+            "  -force - skip safety checks\n" +
+            "Notes:\n" +
+            "  -near and -zone need at least one more criteria.\n" +
+            "  Deleting every object of a prefab in the world requires -force.\n" +
+            "  Deletion cannot be undone, check the result with findObjects first.\n" +
+            "Example:\n" +
+            "  deleteObjects -near 100 50 200 20 -prefab Rock";
 
         private readonly List<ISearchCriteria> _criterias = new List<ISearchCriteria>();
 

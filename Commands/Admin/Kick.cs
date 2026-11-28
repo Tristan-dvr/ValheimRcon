@@ -6,7 +6,10 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "kick";
 
-        public override string Description => "Kicks a player from the server. Usage: kick <playername or steamid>";
+        public override string Description => "Kicks a player from the server.";
+
+        public override string Usage => "kick <player>\n" +
+            "  <player> - player name or Steam ID";
 
         protected override string OnHandle(CommandArgs args)
         {

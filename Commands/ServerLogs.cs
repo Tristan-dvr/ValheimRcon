@@ -13,7 +13,12 @@ namespace ValheimRcon.Commands
 
         public string Command => "logs";
 
-        public string Description => "Get the server logs <optional> -lines <number>";
+        public string Description => "Shows the latest server log lines.";
+
+        public string Usage => "logs [-lines <count>]\n" +
+            "Options:\n" +
+            $"  -lines <count> - number of lines to show (default: {DefaultLinesToDisplay})\n" +
+            "The full log file is attached to the Discord message if a webhook is configured.";
 
         public Task<CommandResult> HandleCommandAsync(CommandArgs args)
         {

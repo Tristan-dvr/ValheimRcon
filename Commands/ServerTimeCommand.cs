@@ -6,7 +6,7 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "time";
 
-        public override string Description => "Get the current server time and day.";
+        public override string Description => "Shows the current server time and day.";
 
         protected override string OnHandle(CommandArgs args)
         {

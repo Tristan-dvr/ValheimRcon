@@ -8,6 +8,11 @@ You can easily create a plugin that add your own RCON commands for your server.
 internal class Kick : RconCommand
 {
     public override string Command => "kick";
+
+    public override string Description => "Kicks a player from the server.";
+
+    public override string Usage => "kick <player>\n" +
+        "  <player> - player name or Steam ID";
     
     protected override string OnHandle(CommandArgs args)
     {
@@ -17,6 +22,8 @@ internal class Kick : RconCommand
     }
 }
 ```
+If your command implements `IRconCommand` directly instead of inheriting from `RconCommand`, you must implement `Usage` as well (return an empty string if there is nothing to add).
+
 3. Call the function `RconCommandsUtil.RegisterAllCommands(Assembly.GetExecutingAssembly());` in the `Awake` method of your `BaseUnityPlugin`
 ``` c#
 [BepInDependency(ValheimRcon.Plugin.Guid)]

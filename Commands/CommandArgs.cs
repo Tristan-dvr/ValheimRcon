@@ -6,7 +6,7 @@ namespace ValheimRcon.Commands
 {
     public class CommandArgs
     {
-        private static readonly Regex OptionalArgumentRegex = new Regex(@"^-[A-Za-z]+$");
+        private static readonly Regex OptionalArgumentRegex = new Regex(@"^-[A-Za-z]+(-[A-Za-z]+)*$");
 
         public IReadOnlyList<string> Arguments { get; }
 

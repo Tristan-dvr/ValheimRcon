@@ -7,8 +7,10 @@ namespace ValheimRcon.Commands.Container
     {
         public override string Command => "showContainer";
 
-        public override string Description => "Shows inventory contents of a container by object ID. " +
-            "Usage: showContainer <id:userid>";
+        public override string Description => "Shows the items in a container.";
+
+        public override string Usage => "showContainer <id:userid>\n" +
+            "  <id:userid> - container object ID (see findObjects)";
 
         protected override string HandleInventory(CommandArgs args, ZDO zdo, Inventory inventory, string prefabName)
         {

@@ -4,7 +4,9 @@
     {
         public override string Command => "addPermitted";
 
-        public override string Description => "Adds a player to the permitted list. Usage: addPermitted <steamId>";
+        public override string Description => "Adds a player to the permitted list.";
+
+        public override string Usage => "addPermitted <steamId>";
 
         protected override string OnHandle(CommandArgs args)
         {

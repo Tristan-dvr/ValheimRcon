@@ -9,13 +9,16 @@ namespace ValheimRcon.Commands
 
         public string Description { get; }
 
+        public string Usage { get; }
+
         private readonly Func<CommandArgs, CommandResult> _execute;
 
-        public ActionCommand(string command, string description, Func<CommandArgs, CommandResult> execute)
+        public ActionCommand(string command, string description, string usage, Func<CommandArgs, CommandResult> execute)
         {
             Command = command;
             _execute = execute;
             Description = description;
+            Usage = usage;
         }
 
         public Task<CommandResult> HandleCommandAsync(CommandArgs args)

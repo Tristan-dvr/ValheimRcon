@@ -4,7 +4,11 @@
     {
         public override string Command => "addGlobalKey";
 
-        public override string Description => "Adds a global key to the server. Usage: addGlobalKey <key>";
+        public override string Description => "Adds a global key.";
+
+        public override string Usage => "addGlobalKey <key>\n" +
+            "Example:\n" +
+            "  addGlobalKey defeated_bonemass";
 
         protected override string OnHandle(CommandArgs args)
         {

@@ -7,6 +7,7 @@ namespace ValheimRcon
     {
         string Command { get; }
         string Description { get; }
+        string Usage { get; }
         Task<CommandResult> HandleCommandAsync(CommandArgs args);
     }
 }

@@ -6,7 +6,9 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "say";
 
-        public override string Description => "Sends a message to the chat as a shout. Usage: say <message>";
+        public override string Description => "Shouts a message to the chat.";
+
+        public override string Usage => "say <message>";
 
         protected override string OnHandle(CommandArgs args)
         {

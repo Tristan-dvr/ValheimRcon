@@ -10,16 +10,22 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "findObjects";
 
-        public override string Description => "Find objects matching all search criteria. " +
-            "Usage (with optional arguments): findObjects " +
-            "-near <x> <y> <z> <radius> " +
-            "-zone <x> <y> " +
-            "-prefab <prefab> " +
-            "-creator <creator id> " +
-            "-id <id:userid> " +
-            "-tag <tag> " +
-            "-tag-old <tag> " +
-            "-detailed";
+        public override string Description => "Finds objects in the world by search criteria.";
+
+        public override string Usage => "findObjects <criteria> [-detailed]\n" +
+            "Criteria (at least one, objects must match all of them):\n" +
+            "  -near <x> <y> <z> <radius> - within a radius around a position\n" +
+            "  -zone <x> <y> - in a zone\n" +
+            "  -prefab <prefab> - by prefab name\n" +
+            "  -creator <creatorId> - built by a player (player ID, not Steam ID)\n" +
+            "  -id <id:userid> - by object ID\n" +
+            "  -tag <tag> - by tag\n" +
+            "  -tag-old <tag> - by tag set before version 1.3.1\n" +
+            "Options:\n" +
+            "  -detailed - show extra object information\n" +
+            "Examples:\n" +
+            "  findObjects -prefab Boar -near 100 50 200 30\n" +
+            "  findObjects -creator 193029 -detailed";
 
         private readonly List<ISearchCriteria> _criterias = new List<ISearchCriteria>();
 

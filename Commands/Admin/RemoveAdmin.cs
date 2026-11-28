@@ -4,7 +4,9 @@
     {
         public override string Command => "removeAdmin";
 
-        public override string Description => "Removes a player from the admin list. Usage: removeAdmin <steamId>";
+        public override string Description => "Removes a player from the admin list.";
+
+        public override string Usage => "removeAdmin <steamId>";
 
         protected override string OnHandle(CommandArgs args)
         {

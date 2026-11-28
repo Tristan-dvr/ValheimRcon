@@ -4,7 +4,10 @@
     {
         public override string Command => "ban";
 
-        public override string Description => "Ban a user from the server. Usage: ban <playername or steamid>";
+        public override string Description => "Bans a player from the server.";
+
+        public override string Usage => "ban <player>\n" +
+            "  <player> - player name or Steam ID";
 
         protected override string OnHandle(CommandArgs args)
         {

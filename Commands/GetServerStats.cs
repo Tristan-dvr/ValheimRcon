@@ -8,7 +8,7 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "serverStats";
 
-        public override string Description => "Prints server statistics including player count, FPS, memory usage, and world information.";
+        public override string Description => "Shows server statistics: players, FPS, memory and world info.";
 
         private StringBuilder builder = new StringBuilder();
 

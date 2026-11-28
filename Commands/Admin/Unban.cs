@@ -4,7 +4,10 @@
     {
         public override string Command => "unban";
 
-        public override string Description => "Unban a user from the server. Usage: unban <playername or steamid>";
+        public override string Description => "Unbans a player.";
+
+        public override string Usage => "unban <player>\n" +
+            "  <player> - player name or Steam ID";
 
         protected override string OnHandle(CommandArgs args)
         {

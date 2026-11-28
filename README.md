@@ -50,6 +50,11 @@ View all available commands:
 ```
 list
 ```
+See detailed usage of a command:
+```
+<command> -help
+```
+For example `give -help`.
 
 [All commands](https://github.com/Tristan-dvr/ValheimRcon/blob/master/commands.md) - detailed description with examples.
 

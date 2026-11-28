@@ -9,14 +9,19 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "spawn";
 
-        public override string Description => "Creates the specified number of objects at the given position. " +
-            "Usage (with optional arguments): spawn <prefabName> <x> <y> <z> " +
-            "-count(-c) <count> " +
-            "-radius(-rad) <radius> " +
-            "-level(-l) <level> " +
-            "-rotation(-rot) <x> <y> <z> " +
-            "-tag(-t) <tag> " +
-            "-tamed ";
+        public override string Description => "Spawns objects at a position.";
+
+        public override string Usage => "spawn <prefab> <x> <y> <z> [options]\n" +
+            "Options:\n" +
+            "  -count, -c <count> - number of objects (default: 1)\n" +
+            "  -radius, -rad <radius> - random spread around the position (default: 0)\n" +
+            "  -level, -l <level> - creature level or item quality\n" +
+            "  -rotation, -rot <x> <y> <z> - rotation in degrees\n" +
+            "  -tag, -t <tag> - tag for the spawned objects\n" +
+            "  -tamed - spawn creatures tamed\n" +
+            "Examples:\n" +
+            "  spawn Boar 90 31 90 -count 3 -level 2 -tamed\n" +
+            "  spawn Rock 100 50 200 -c 5 -rad 10";
 
         protected override string OnHandle(CommandArgs args)
         {

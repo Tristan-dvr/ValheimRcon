@@ -4,7 +4,10 @@
     {
         public override string Command => "teleport";
 
-        public override string Description => "Teleports the player to a specified position. Usage: teleport <x> <y> <z>";
+        public override string Description => "Teleports an online player to a position.";
+
+        public override string Usage => "teleport <player> <x> <y> <z>\n" +
+            "  <player> - player name or Steam ID";
 
         protected override string OnHandle(ZNetPeer peer, ZDO zdo, CommandArgs args)
         {

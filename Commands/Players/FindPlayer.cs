@@ -6,7 +6,10 @@ namespace ValheimRcon.Commands.Players
     {
         public override string Command => "findPlayer";
 
-        public override string Description => "Find a player and show their details. Usage: findPlayer <playername/steamid/player id>";
+        public override string Description => "Shows details of an online player.";
+
+        public override string Usage => "findPlayer <player>\n" +
+            "  <player> - player name, Steam ID or player ID";
 
         protected override string OnHandle(CommandArgs args)
         {

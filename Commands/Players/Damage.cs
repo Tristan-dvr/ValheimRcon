@@ -4,7 +4,11 @@
     {
         public override string Command => "damage";
 
-        public override string Description => "Damage a player by a specified amount. Usage: damage <steamid> <amount>";
+        public override string Description => "Damages an online player.";
+
+        public override string Usage => "damage <player> <amount>\n" +
+            "  <player> - player name or Steam ID\n" +
+            "  <amount> - damage in health points (whole number)";
 
         protected override string OnHandle(ZNetPeer peer, ZDO zdo, CommandArgs args)
         {

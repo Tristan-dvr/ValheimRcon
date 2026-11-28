@@ -4,7 +4,9 @@
     {
         public override string Command => "removePermitted";
 
-        public override string Description => "Removes a player from the permitted list. Usage: removePermitted <steamId>";
+        public override string Description => "Removes a player from the permitted list.";
+
+        public override string Usage => "removePermitted <steamId>";
 
         protected override string OnHandle(CommandArgs args)
         {

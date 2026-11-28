@@ -6,15 +6,22 @@ namespace ValheimRcon.Commands.Container
     {
         public override string Command => "addItemToContainer";
 
-        public override string Description => "Adds an item to a container's inventory. " +
-            "Usage: addItemToContainer <id:userid> <item_name> " +
-            "-count <count> " +
-            "-quality <quality> " +
-            "-variant <variant> " +
-            "-durability <durability> " +
-            "-data <key> <value> " +
-            "-nocrafter " +
-            "-force";
+        public override string Description => "Adds an item to a container.";
+
+        public override string Usage => "addItemToContainer <id:userid> <item> [options]\n" +
+            "  <id:userid> - container object ID (see findObjects)\n" +
+            "  <item> - item prefab name, e.g. SwordIron\n" +
+            "Options:\n" +
+            "  -count <count> - stack size (default: 1)\n" +
+            "  -quality <quality> - item quality (default: 1)\n" +
+            "  -variant <variant> - item variant (default: 0)\n" +
+            "  -durability <durability> - item durability (default: max for the quality)\n" +
+            "  -data <key> <value> - custom item data, can be repeated\n" +
+            "  -nocrafter - no crafter name on the item (default: server name)\n" +
+            "  -force - modify a container owned by an online player\n" +
+            "Containers that are open (in use) are never modified.\n" +
+            "Example:\n" +
+            "  addItemToContainer 12345:67890 SwordIron -quality 3 -durability 50";
 
         protected override string HandleInventory(CommandArgs args, ZDO zdo, Inventory inventory, string prefabName)
         {

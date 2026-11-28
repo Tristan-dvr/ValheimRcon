@@ -4,7 +4,9 @@
     {
         public override string Command => "consoleCommand";
 
-        public override string Description => "Executes a console command on the server. Usage: consoleCommand <command>";
+        public override string Description => "Runs a console command on the server.";
+
+        public override string Usage => "consoleCommand <command> [arguments]";
 
         protected override string OnHandle(CommandArgs args)
         {

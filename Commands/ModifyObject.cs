@@ -11,15 +11,20 @@ namespace ValheimRcon.Commands
     {
         public override string Command => "modifyObject";
 
-        public override string Description => "Modify properties of an object. " +
-            "Usage (with required and optional arguments): modifyObject " +
-            "<id:userid> " +
-            "-position <x> <y> <z> " +
-            "-rotation <x> <y> <z> " +
-            "-health <value> " +
-            "-tag <tag> " +
-            "-prefab <prefab name> " +
-            "-force (bypass security checks)";
+        public override string Description => "Changes properties of an object.";
+
+        public override string Usage => "modifyObject <id:userid> <changes> [-force]\n" +
+            "  <id:userid> - object ID (see findObjects)\n" +
+            "Changes (at least one):\n" +
+            "  -position <x> <y> <z> - move the object\n" +
+            "  -rotation <x> <y> <z> - set rotation in degrees\n" +
+            "  -health <value> - set health\n" +
+            "  -tag <tag> - set tag\n" +
+            "  -prefab <prefab> - replace the object prefab\n" +
+            "Options:\n" +
+            "  -force - skip safety checks (object owned by an online player, protected object, unknown prefab)\n" +
+            "Example:\n" +
+            "  modifyObject 12345:67890 -position 100 50 200 -rotation 0 90 0";
 
         private readonly List<IZdoModification> _modifications = new List<IZdoModification>();
         private readonly StringBuilder builder = new StringBuilder();

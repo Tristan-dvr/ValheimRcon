@@ -6,7 +6,7 @@ namespace ValheimRcon.Commands.RandomEvents
     {
         public override string Command => "eventsList";
 
-        public override string Description => "Prints all available random events";
+        public override string Description => "Prints all available random events.";
 
         private readonly StringBuilder _builder = new StringBuilder();
 

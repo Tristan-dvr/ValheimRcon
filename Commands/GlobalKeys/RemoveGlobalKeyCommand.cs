@@ -4,7 +4,11 @@
     {
         public override string Command => "removeGlobalKey";
 
-        public override string Description => "Removes a global key from the server. Usage: removeGlobalKey <key>";
+        public override string Description => "Removes a global key.";
+
+        public override string Usage => "removeGlobalKey <key>\n" +
+            "Example:\n" +
+            "  removeGlobalKey defeated_bonemass";
 
         protected override string OnHandle(CommandArgs args)
         {

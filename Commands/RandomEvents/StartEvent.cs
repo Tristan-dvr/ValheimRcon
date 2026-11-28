@@ -4,7 +4,12 @@
     {
         public override string Command => "startEvent";
 
-        public override string Description => "Starts a random event. Usage: startEvent <event_name> <x> <y> <z>";
+        public override string Description => "Starts a random event at a position.";
+
+        public override string Usage => "startEvent <event> <x> <y> <z>\n" +
+            "  <event> - event name (see eventsList)\n" +
+            "Example:\n" +
+            "  startEvent army_eikthyr 100 50 200";
 
         protected override string OnHandle(CommandArgs args)
         {

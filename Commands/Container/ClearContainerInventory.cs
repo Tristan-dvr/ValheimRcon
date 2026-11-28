@@ -4,9 +4,13 @@ namespace ValheimRcon.Commands.Container
     {
         public override string Command => "clearContainer";
 
-        public override string Description => "Clears all items from a container's inventory. " +
-            "Usage: clearContainer <id:userid> " +
-            "-force";
+        public override string Description => "Removes all items from a container.";
+
+        public override string Usage => "clearContainer <id:userid> [-force]\n" +
+            "  <id:userid> - container object ID (see findObjects)\n" +
+            "Options:\n" +
+            "  -force - modify a container owned by an online player\n" +
+            "Containers that are open (in use) are never modified.";
 
         protected override string HandleInventory(CommandArgs args, ZDO zdo, Inventory inventory, string prefabName)
         {
