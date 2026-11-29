@@ -96,6 +96,8 @@ Gives an item to a player
 - `-variant <variant>` - item variant (default: 0)
 - `-durability <durability>` - item durability value (default: maximum durability for the quality level)
 - `-data <key> <value>` - custom data for the item
+- `-crafter <name>` - crafter name shown on the item (default: server name), use quotes for names with spaces
+- `-crafter-id <id>` - crafter player ID (default: -1)
 - `-nocrafter` - removes crafter information from the item
 
 ```
@@ -104,6 +106,7 @@ give 76561198000000000 SwordBlackmetal -count 5 -quality 4
 give 76561198000000000 ShieldWood -quality 3 -variant 1
 give 76561198000000000 OnionSoup -count 10 -data org.bepinex.plugins.cooking#Cooking.Cooking+CookingSkill 099 // gives 10 Onion Soups with 99 Cooking Skill
 give 76561198000000000 SwordIron -nocrafter // gives item without crafter information
+give 76561198000000000 SwordIron -crafter "Old Smith" -crafter-id 12345
 give 76561198000000000 SwordIron -quality 3 -durability 50 // gives item with custom durability
 ```
 
@@ -330,6 +333,8 @@ Adds an item to a container's inventory
 - `-variant <variant>` - item variant
 - `-durability <durability>` - item durability value (default: maximum durability for the quality level)
 - `-data <key> <value>` - custom data key-value pair
+- `-crafter <name>` - crafter name shown on the item (default: server name), use quotes for names with spaces
+- `-crafter-id <id>` - crafter player ID (default: -1)
 - `-nocrafter` - don't set crafter info
 - `-force` - bypass ownership checks when container is not in use
 
@@ -343,6 +348,7 @@ addItemToContainer 12345:67890 Wood -count 50
 addItemToContainer 12345:67890 ShieldWood -variant 1 -nocrafter
 addItemToContainer 12345:67890 Wood -count 10 -force
 addItemToContainer 12345:67890 SwordIron -quality 3 -durability 50
+addItemToContainer 12345:67890 SwordIron -crafter "Old Smith"
 ```
 
 ### removeItemFromContainer

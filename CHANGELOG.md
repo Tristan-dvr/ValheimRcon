@@ -13,6 +13,7 @@
 - Added `whisper` command to send a private chat message to one player
 - Added `worldInfo` command to see biome, terrain height, zone, location and active event at any point of the world
 - `deleteObjects` now supports `-tag-old <tag>`
+- Added `-crafter <name>` and `-crafter-id <id>` options to `give` and `addItemToContainer` to set who crafted the item, use quotes for names with spaces
 - For mod developers: `IRconCommand` now has a `Usage` property. Custom commands that implement `IRconCommand` directly must add it; commands based on `RconCommand` are not affected
 - For mod developers: `ISearchCriteria` is now generic, use `ISearchCriteria<ZDO>` for object search criteria
 

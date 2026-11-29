@@ -102,6 +102,7 @@
     <Compile Include="Commands\Search\ZdoCriteriaArguments.cs" />
     <Compile Include="Commands\WorldInfo.cs" />
     <Compile Include="Commands\FindObjects.cs" />
+    <Compile Include="Commands\ItemArguments.cs" />
     <Compile Include="Commands\ListCommand.cs" />
     <Compile Include="Commands\ListPrefabs.cs" />
     <Compile Include="Commands\Search\AnyCriteria.cs" />
