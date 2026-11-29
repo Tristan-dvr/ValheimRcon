@@ -41,14 +41,12 @@ namespace ValheimRcon.Commands.WorldOptions
 
         public static KeySlider.SliderSetting GetCurrentSetting(KeySlider slider)
         {
-            var currentKeys = new HashSet<string>(ZoneSystem.instance.GetGlobalKeys(), StringComparer.OrdinalIgnoreCase);
+            var sliderKeyNames = new HashSet<string>(slider.m_settings.SelectMany(s => s.m_keys).Select(GetKeyName), StringComparer.OrdinalIgnoreCase);
+            var currentSliderKeys = new HashSet<string>(
+                ZoneSystem.instance.GetGlobalKeys().Where(key => sliderKeyNames.Contains(GetKeyName(key))),
+                StringComparer.OrdinalIgnoreCase);
 
-            var matched = slider.m_settings
-                .Where(s => s.m_keys.Count > 0 && s.m_keys.All(currentKeys.Contains))
-                .OrderByDescending(s => s.m_keys.Count)
-                .FirstOrDefault();
-
-            return matched ?? slider.m_settings.FirstOrDefault(s => s.m_keys.Count == 0);
+            return slider.m_settings.FirstOrDefault(s => currentSliderKeys.SetEquals(s.m_keys));
         }
 
         public static void ApplySetting(KeySlider slider, KeySlider.SliderSetting setting)
