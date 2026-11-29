@@ -2,7 +2,7 @@
 - `list` now shows only a short description of each command, sorted by name, so the whole list fits in the RCON client
 - Added `-help` to every command: `<command> -help` shows detailed usage with all arguments, options and examples
 - Unknown commands now suggest using `list`
-- Fixed `findObjects -tag-old <tag>` being ignored
+- Removed the `-tag-old <tag>` option of `findObjects` for tags set before version 1.3.1
 - `addGlobalKey` and `removeGlobalKey` now apply changes to all online players right away, and keys with values are supported (`addGlobalKey playerdamage 70`)
 - `globalKeys` now lists all active keys with their values and the world modifier keys saved in the world settings, add `-detailed` to see each value separately
 - Added `worldModifiers`, `setWorldPreset`, `setWorldModifier` and `resetWorldModifiers` commands to view and change world modifiers and presets
@@ -12,10 +12,10 @@
 - Added `persistentEvents`, `startPersistentEvent` and `stopPersistentEvent` commands to view, start and stop persistent world events
 - Added `whisper` command to send a private chat message to one player
 - Added `worldInfo` command to see biome, terrain height, zone, location and active event at any point of the world
-- `deleteObjects` now supports `-tag-old <tag>`
 - Added `-crafter <name>` and `-crafter-id <id>` options to `give` and `addItemToContainer` to set who crafted the item, use quotes for names with spaces
-- For mod developers: `IRconCommand` now has a `Usage` property. Custom commands that implement `IRconCommand` directly must add it; commands based on `RconCommand` are not affected
-- For mod developers: `ISearchCriteria` is now generic, use `ISearchCriteria<ZDO>` for object search criteria
+- Breaking changes for mod developers, custom commands built for 1.x must be updated and rebuilt:
+    - `IRconCommand` now has a `Usage` property, commands that implement `IRconCommand` directly must add it (commands based on `RconCommand` are not affected)
+    - `ISearchCriteria` is now generic, use `ISearchCriteria<ZDO>`
 
 ### 1.6.5
 - Fixed `logs -lines <number>` being ignored and always showing the default 10 lines

@@ -173,14 +173,12 @@ Finds objects matching the provided search criteria (at least one criteria must 
 - `-creator <creator_id>` - search by creator ID (character ID, not Steam ID)
 - `-id <id:userid>` - search by specific object ID
 - `-tag <tag>` - search by tag
-- `-tag-old <tag>` - search by old tag key (before 1.3.1)
 
 ```
 findObjects -prefab Boar
 findObjects -creator 193029
 findObjects -tag my_tag
 findObjects -near 100 50 200 50 -prefab Boar
-findObjects -tag-old battle_boars
 ```
 
 ### deleteObjects
@@ -191,7 +189,6 @@ Deletes objects matching the provided search criteria (at least one criteria mus
 - `-creator <creator_id>` - delete by creator ID
 - `-id <id:userid>` - delete by specific object ID
 - `-tag <tag>` - delete by tag
-- `-tag-old <tag>` - delete by old tag key (before 1.3.1)
  - `-force` - bypass safety checks and force deletion
 
 ```
@@ -212,7 +209,6 @@ Counts objects in the world grouped by prefab or by zone, largest groups first
 - `-creator <creator_id>` - built by a player (character ID, not Steam ID)
 - `-id <id:userid>` - by object ID
 - `-tag <tag>` - by tag
-- `-tag-old <tag>` - by old tag key (before 1.3.1)
 
 **Options:**
 - `-zones` - group by zone instead of prefab

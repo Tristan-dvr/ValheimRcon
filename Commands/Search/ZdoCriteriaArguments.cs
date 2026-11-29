@@ -10,8 +10,7 @@ namespace ValheimRcon.Commands.Search
             "  -prefab <prefab> - by prefab name\n" +
             "  -creator <creatorId> - built by a player (player ID, not Steam ID)\n" +
             "  -id <id:userid> - by object ID\n" +
-            "  -tag <tag> - by tag\n" +
-            "  -tag-old <tag> - by tag set before version 1.3.1\n";
+            "  -tag <tag> - by tag\n";
 
         public static bool TryAdd(CommandArgs args, int index, string argument, List<ISearchCriteria<ZDO>> criterias)
         {
@@ -34,9 +33,6 @@ namespace ValheimRcon.Commands.Search
                     return true;
                 case "-tag":
                     criterias.Add(new TagCriteria(args.GetString(index + 1)));
-                    return true;
-                case "-tag-old":
-                    criterias.Add(new OldTagCriteria(args.GetString(index + 1)));
                     return true;
                 default:
                     return false;

@@ -150,7 +150,6 @@
     <Compile Include="Commands\Search\IdCriteria.cs" />
     <Compile Include="Commands\Search\TagCriteria.cs" />
     <Compile Include="Commands\Search\NearCriteria.cs" />
-    <Compile Include="Commands\Search\OldTagCriteria.cs" />
     <Compile Include="Commands\Search\ZoneCriteria.cs" />
     <Compile Include="Commands\ServerLogs.cs" />
     <Compile Include="Commands\ShowMessage.cs" />
