@@ -1,9 +1,7 @@
 ﻿using HarmonyLib;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using ValheimRcon.Commands;
@@ -37,6 +35,8 @@ namespace ValheimRcon
                 Plugin.Password.Value,
                 HandleCommandAsync,
                 HandleSecurityReport);
+
+            RegisterCommand(new ListCommand(_commands.Values));
         }
 
         internal void Startup()
@@ -146,25 +146,6 @@ namespace ValheimRcon
             private static void Game_Shutdown()
             {
                 Instance.ShutDown();
-            }
-        }
-
-        private class ListCommand : RconCommand
-        {
-            public override string Command => "list";
-
-            public override string Description => "Prints all available commands.";
-
-            protected override string OnHandle(CommandArgs args)
-            {
-                var stringBuilder = new StringBuilder();
-                stringBuilder.AppendLine($"Use `<command> {RconCommandsUtil.HelpArgument}` to see usage details.");
-                stringBuilder.AppendLine("Available commands:");
-                foreach (var command in Instance._commands.Values.OrderBy(c => c.Command, StringComparer.OrdinalIgnoreCase))
-                {
-                    stringBuilder.AppendLine($"{command.Command} - {command.Description}");
-                }
-                return stringBuilder.ToString().Trim();
             }
         }
     }

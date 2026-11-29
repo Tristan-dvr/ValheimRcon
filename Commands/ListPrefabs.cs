@@ -9,18 +9,6 @@ namespace ValheimRcon.Commands
 {
     internal class ListPrefabs : RconCommand
     {
-        private static readonly (string Argument, string Label, PrefabComponentCriteria Criteria)[] TypeFilters =
-        {
-            ("-item", "item", new PrefabComponentCriteria(typeof(ItemDrop))),
-            ("-character", "character", new PrefabComponentCriteria(typeof(Character))),
-            ("-piece", "piece", new PrefabComponentCriteria(typeof(Piece))),
-            ("-pickable", "pickable", new PrefabComponentCriteria(typeof(Pickable))),
-            ("-container", "container", new PrefabComponentCriteria(typeof(global::Container))),
-            ("-destructible", "destructible", new PrefabComponentCriteria(typeof(Destructible), typeof(MineRock), typeof(MineRock5))),
-            ("-aoe", "aoe", new PrefabComponentCriteria(typeof(Aoe))),
-            ("-projectile", "projectile", new PrefabComponentCriteria(typeof(Projectile))),
-        };
-
         private readonly StringBuilder _builder = new StringBuilder();
         private readonly List<ISearchCriteria<GameObject>> _criterias = new List<ISearchCriteria<GameObject>>();
         private readonly List<ISearchCriteria<GameObject>> _typeCriterias = new List<ISearchCriteria<GameObject>>();
@@ -65,12 +53,32 @@ namespace ValheimRcon.Commands
                             return $"Unknown item type {typeName}. Available types: {string.Join(", ", Enum.GetNames(typeof(ItemDrop.ItemData.ItemType)))}";
                         _criterias.Add(new ItemTypeCriteria(parsedType));
                         break;
-                    default:
-                        var filterIndex = Array.FindIndex(TypeFilters, f => f.Argument == argument);
-                        if (filterIndex < 0)
-                            return $"Unknown argument: {argument}";
-                        _typeCriterias.Add(TypeFilters[filterIndex].Criteria);
+                    case "-item":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(ItemDrop)));
                         break;
+                    case "-character":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Character)));
+                        break;
+                    case "-piece":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Piece)));
+                        break;
+                    case "-pickable":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Pickable)));
+                        break;
+                    case "-container":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(global::Container)));
+                        break;
+                    case "-destructible":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Destructible), typeof(MineRock), typeof(MineRock5)));
+                        break;
+                    case "-aoe":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Aoe)));
+                        break;
+                    case "-projectile":
+                        _typeCriterias.Add(new PrefabComponentCriteria(typeof(Projectile)));
+                        break;
+                    default:
+                        return $"Unknown argument: {argument}";
                 }
             }
 
@@ -106,21 +114,23 @@ namespace ValheimRcon.Commands
         private static string GetLabels(GameObject prefab)
         {
             var labels = new List<string>();
-            foreach (var (_, label, criteria) in TypeFilters)
-            {
-                if (!criteria.IsMatch(prefab))
-                    continue;
-
-                var itemType = label == "item" ? GetItemType(prefab) : null;
-                labels.Add(itemType.HasValue ? $"{label}:{itemType.Value}" : label);
-            }
+            if (prefab.TryGetComponent<ItemDrop>(out var itemDrop))
+                labels.Add($"item:{itemDrop.m_itemData.m_shared.m_itemType}");
+            if (prefab.GetComponent<Character>() != null)
+                labels.Add("character");
+            if (prefab.GetComponent<Piece>() != null)
+                labels.Add("piece");
+            if (prefab.GetComponent<Pickable>() != null)
+                labels.Add("pickable");
+            if (prefab.GetComponent<global::Container>() != null)
+                labels.Add("container");
+            if (prefab.GetComponent<Destructible>() != null || prefab.GetComponent<MineRock>() != null || prefab.GetComponent<MineRock5>() != null)
+                labels.Add("destructible");
+            if (prefab.GetComponent<Aoe>() != null)
+                labels.Add("aoe");
+            if (prefab.GetComponent<Projectile>() != null)
+                labels.Add("projectile");
             return string.Join(", ", labels);
-        }
-
-        private static ItemDrop.ItemData.ItemType? GetItemType(GameObject prefab)
-        {
-            var itemDrop = prefab.GetComponent<ItemDrop>();
-            return itemDrop != null ? itemDrop.m_itemData.m_shared.m_itemType : (ItemDrop.ItemData.ItemType?)null;
         }
 
         private static string GetDisplayName(GameObject prefab)

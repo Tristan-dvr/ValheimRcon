@@ -61,14 +61,10 @@ namespace ValheimRcon.Commands
                 : objects
                     .GroupBy(zdo => zdo.GetPrefab())
                     .Select(g => (Name: ZdoUtils.GetPrefabName(g.Key), Count: g.Count()));
-            var sorted = groups
-                .OrderByDescending(g => g.Count)
-                .ThenBy(g => g.Name)
-                .ToList();
 
             _builder.Clear();
-            _builder.AppendLine($"Found {objects.Count} objects, {sorted.Count} {(byZone ? "zones" : "prefabs")}:");
-            foreach (var (name, count) in sorted)
+            _builder.AppendLine($"Found {objects.Count} objects:");
+            foreach (var (name, count) in groups.OrderByDescending(g => g.Count).ThenBy(g => g.Name))
             {
                 _builder.AppendLine($"- {name}: {count}");
             }

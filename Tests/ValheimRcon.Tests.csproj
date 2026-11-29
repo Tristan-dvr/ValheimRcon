@@ -58,6 +58,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Commands\CommandArgsTests.cs" />
+    <Compile Include="Commands\ListCommandTests.cs" />
     <Compile Include="Core\RconPacketTests.cs" />
     <Compile Include="Core\RconCommandReceiverTests.cs" />
     <Compile Include="MockLogSource.cs" />

@@ -73,17 +73,19 @@ namespace ValheimRcon
 
             Log.Info("Registering rcon commands...");
 
+            foreach (var type in GetCommandTypes(assembly.GetTypes()))
+                RconProxy.Instance.RegisterCommand(type);
+        }
+
+        internal static IEnumerable<Type> GetCommandTypes(IEnumerable<Type> types)
+        {
             var commandInterfaceType = typeof(IRconCommand);
-            var commands = assembly
-                .GetTypes()
+            return types
                 .Where(t => t != null)
                 .Where(t => !t.IsAbstract && t.IsClass)
                 .Where(t => t.GetConstructor(Type.EmptyTypes) != null)
                 .Where(t => t.GetInterfaces().Contains(commandInterfaceType))
                 .Where(t => t.GetCustomAttribute<ExcludeAttribute>() == null);
-
-            foreach (var type in commands)
-                RconProxy.Instance.RegisterCommand(type);
         }
     }
 }

@@ -20,6 +20,8 @@ using ValheimRcon;
 // COM, задайте атрибуту ComVisible значение TRUE для этого типа.
 [assembly: ComVisible(false)]
 
+[assembly: InternalsVisibleTo("ValheimRcon.Tests")]
+
 // Следующий GUID служит для идентификации библиотеки типов, если этот проект будет видимым для COM
 [assembly: Guid("43d6353e-ae3d-424e-8d9d-b274ab342a3e")]
 
