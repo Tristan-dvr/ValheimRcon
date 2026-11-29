@@ -14,12 +14,7 @@ namespace ValheimRcon.Commands
 
         public override string Usage => "deleteObjects <criteria> [-force]\n" +
             "Criteria (at least one, objects must match all of them):\n" +
-            "  -near <x> <y> <z> <radius> - within a radius around a position\n" +
-            "  -zone <x> <y> - in a zone\n" +
-            "  -prefab <prefab> - by prefab name\n" +
-            "  -creator <creatorId> - built by a player (player ID, not Steam ID)\n" +
-            "  -id <id:userid> - by object ID\n" +
-            "  -tag <tag> - by tag\n" +
+            ZdoCriteriaArguments.Usage +
             "Options:\n" +
             "  -force - skip safety checks\n" +
             "Notes:\n" +
@@ -35,40 +30,25 @@ namespace ValheimRcon.Commands
         {
             var force = false;
             _criterias.Clear();
-            var deletingByPosition = false;
             string deletingPrefab = null;
             foreach (var (index, argument) in args.GetOptionalArguments())
             {
-                switch (argument.ToLower())
+                switch (argument)
                 {
-                    case "-creator":
-                        _criterias.Add(new CreatorCriteria(args.GetLong(index + 1)));
-                        break;
-                    case "-id":
-                        _criterias.Add(new IdCriteria(args.GetObjectId(index + 1)));
-                        break;
                     case "-prefab":
                         deletingPrefab = args.GetString(index + 1);
                         _criterias.Add(new PrefabCriteria(deletingPrefab));
-                        break;
-                    case "-near":
-                        _criterias.Add(new NearCriteria(args.GetVector3(index + 1), args.GetFloat(index + 4)));
-                        deletingByPosition = true;
-                        break;
-                    case "-zone":
-                        _criterias.Add(new ZoneCriteria(args.GetVector2i(index + 1)));
-                        deletingByPosition = true;
-                        break;
-                    case "-tag":
-                        _criterias.Add(new TagCriteria(args.GetString(index + 1)));
                         break;
                     case "-force":
                         force = true;
                         break;
                     default:
-                        return $"Unknown argument: {argument}";
+                        if (!ZdoCriteriaArguments.TryAdd(args, index, argument, _criterias))
+                            return $"Unknown argument: {argument}";
+                        break;
                 }
             }
+            var deletingByPosition = _criterias.Any(c => c is NearCriteria || c is ZoneCriteria);
 
             if (!_criterias.Any())
             {

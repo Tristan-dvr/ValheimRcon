@@ -14,13 +14,7 @@ namespace ValheimRcon.Commands
 
         public override string Usage => "findObjects <criteria> [-detailed]\n" +
             "Criteria (at least one, objects must match all of them):\n" +
-            "  -near <x> <y> <z> <radius> - within a radius around a position\n" +
-            "  -zone <x> <y> - in a zone\n" +
-            "  -prefab <prefab> - by prefab name\n" +
-            "  -creator <creatorId> - built by a player (player ID, not Steam ID)\n" +
-            "  -id <id:userid> - by object ID\n" +
-            "  -tag <tag> - by tag\n" +
-            "  -tag-old <tag> - by tag set before version 1.3.1\n" +
+            ZdoCriteriaArguments.Usage +
             "Options:\n" +
             "  -detailed - show extra object information\n" +
             "Examples:\n" +
@@ -35,29 +29,11 @@ namespace ValheimRcon.Commands
             var detailed = false;
             foreach (var (index, argument) in args.GetOptionalArguments())
             {
-                switch (argument.ToLower())
+                if (ZdoCriteriaArguments.TryAdd(args, index, argument, _criterias))
+                    continue;
+
+                switch (argument)
                 {
-                    case "-prefab":
-                        _criterias.Add(new PrefabCriteria(args.GetString(index + 1)));
-                        break;
-                    case "-creator":
-                        _criterias.Add(new CreatorCriteria(args.GetLong(index + 1)));
-                        break;
-                    case "-id":
-                        _criterias.Add(new IdCriteria(args.GetObjectId(index + 1)));
-                        break;
-                    case "-tag":
-                        _criterias.Add(new TagCriteria(args.GetString(index + 1)));
-                        break;
-                    case "-near":
-                        _criterias.Add(new NearCriteria(args.GetVector3(index + 1), args.GetFloat(index + 4)));
-                        break;
-                    case "-zone":
-                        _criterias.Add(new ZoneCriteria(args.GetVector2i(index + 1)));
-                        break;
-                    case "-tag-old":
-                        _criterias.Add(new OldTagCriteria(args.GetString(index + 1)));
-                        break;
                     case "-detailed":
                         detailed = true;
                         break;

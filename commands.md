@@ -188,6 +188,7 @@ Deletes objects matching the provided search criteria (at least one criteria mus
 - `-creator <creator_id>` - delete by creator ID
 - `-id <id:userid>` - delete by specific object ID
 - `-tag <tag>` - delete by tag
+- `-tag-old <tag>` - delete by old tag key (before 1.3.1)
  - `-force` - bypass safety checks and force deletion
 
 ```
@@ -195,6 +196,28 @@ deleteObjects -creator 193029
 deleteObjects -id 12345:67890
 deleteObjects -tag temp_objects
 deleteObjects -id 12345:67890 -force
+```
+
+### countObjects
+Counts objects in the world grouped by prefab or by zone, largest groups first  
+**Usage:** `countObjects <criteria> [options]`
+
+**Criteria** (at least one, objects must match all of them):
+- `-near <x> <y> <z> <radius>` - within a radius around a position
+- `-zone <x> <y>` - in a zone
+- `-prefab <prefab>` - by prefab name
+- `-creator <creator_id>` - built by a player (character ID, not Steam ID)
+- `-id <id:userid>` - by object ID
+- `-tag <tag>` - by tag
+- `-tag-old <tag>` - by old tag key (before 1.3.1)
+
+**Options:**
+- `-zones` - group by zone instead of prefab
+
+```
+countObjects -near 100 50 200 100
+countObjects -prefab Wood -zones
+countObjects -creator 193029
 ```
 
 ### modifyObject
@@ -274,6 +297,16 @@ Sends a ping message to all players at the specified coordinates
 **Usage:** `ping <x> <y> <z>`  
 ```
 ping 100 50 200
+```
+
+### whisper
+Sends a private chat message to an online player, only this player sees it  
+**Usage:** `whisper <player> <message>`
+
+- `<player>` - player name or Steam ID
+
+```
+whisper PlayerName Please move your base away from the spawn
 ```
 
 ---
@@ -380,6 +413,37 @@ Displays the currently active random event
 
 ---
 
+## Persistent Events Commands
+
+Persistent events are long-lasting world areas with their own position and radius, several of them can be active at once.
+
+### persistentEvents
+Shows available persistent events (how many can be active at once and their duration) and active events with their id, position, zone, radius and time left  
+**Usage:** `persistentEvents`
+
+### startPersistentEvent
+Starts a persistent event  
+**Usage:** `startPersistentEvent <name>`
+
+**Notes:**
+- The game picks a suitable place for the event by itself, the position cannot be set.
+- The event is not started if the limit of active events of this type is reached or no place is found.
+- Objects the event creates in the world stay there after the event is stopped.
+
+```
+startPersistentEvent jotun_invasion
+```
+
+### stopPersistentEvent
+Stops an active persistent event by its id from `persistentEvents`  
+**Usage:** `stopPersistentEvent <id>`
+
+```
+stopPersistentEvent 3
+```
+
+---
+
 ## Server Commands
 
 ### serverStats
@@ -393,6 +457,16 @@ Shows current server time and day
 ### save
 Saves the current world state  
 **Usage:** `save`
+
+### worldInfo
+Shows information about a point of the world  
+**Usage:** `worldInfo <x> <z>`
+
+Shows the zone and distance from the world center, biome (and whether the point is on the biome edge), biome sector and its modifiers, terrain height from world generation (player terrain changes are not included) and water level, whether the zone is generated, the location in this zone and an active persistent event at the point.
+
+```
+worldInfo 1200 -350
+```
 
 ### logs
 Gets the last lines of the server log and attaches the full log file  

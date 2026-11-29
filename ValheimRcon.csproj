@@ -92,7 +92,15 @@
     <Compile Include="Commands\RandomEvents\CurrentEvent.cs" />
     <Compile Include="Commands\RandomEvents\EventsList.cs" />
     <Compile Include="Commands\ExcludeAttribute.cs" />
+    <Compile Include="Commands\CountObjects.cs" />
     <Compile Include="Commands\FindLocation.cs" />
+    <Compile Include="Commands\PersistentEvents\ListPersistentEvents.cs" />
+    <Compile Include="Commands\PersistentEvents\PersistentEventsUtil.cs" />
+    <Compile Include="Commands\PersistentEvents\StartPersistentEvent.cs" />
+    <Compile Include="Commands\PersistentEvents\StopPersistentEvent.cs" />
+    <Compile Include="Commands\Players\Whisper.cs" />
+    <Compile Include="Commands\Search\ZdoCriteriaArguments.cs" />
+    <Compile Include="Commands\WorldInfo.cs" />
     <Compile Include="Commands\FindObjects.cs" />
     <Compile Include="Commands\ListPrefabs.cs" />
     <Compile Include="Commands\Search\AnyCriteria.cs" />
